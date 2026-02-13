@@ -1,0 +1,54 @@
+:root {
+  --primary-color: #0b2a5b;
+  --accent-color: #f4b400;
+}
+
+body {
+  font-family: 'Cairo', 'Almarai', sans-serif;
+  background-color: #f5f7fa;
+  color: #111827;
+}
+
+.gradient-bg {
+  background: linear-gradient(135deg, #0b2a5b 0%, #1a4a8d 100%);
+}
+
+.accent-btn {
+  background-color: var(--accent-color);
+  transition: all 0.3s ease;
+}
+
+.accent-btn:hover {
+  background-color: #d9a000;
+  transform: translateY(-2px);
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tab-btn.active {
+  color: var(--primary-color);
+  border-bottom: 2px solid var(--primary-color);
+  background: #fff;
+}
+
+.tab-btn.inactive {
+  color: #9ca3af;
+  background: #f9fafb;
+}
+
+.modal-open {
+  display: flex;
+}

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Business Spike | محاكاة مخاطر دراسة الجدوى</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Almarai:wght@300;400;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <header class="bg-white border-b border-gray-100 sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+          <div class="bg-[#0B2A5B] p-2 rounded-lg">
+            <i data-lucide="trending-up" class="text-white w-6 h-6"></i>
+          </div>
+          <span class="text-2xl font-bold text-[#0B2A5B]">Business Spike</span>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div id="user-box" class="hidden flex items-center gap-3">
+            <button id="open-projects-btn" class="p-2 text-gray-500 hover:bg-gray-100 rounded-full" title="مشاريعي المحفوظة">
+              <i data-lucide="folder-open" class="w-5 h-5"></i>
+            </button>
+            <div class="flex flex-col text-left items-end">
+              <span id="user-name" class="text-sm font-bold"></span>
+              <button id="logout-btn" class="text-[10px] text-red-500 font-bold hover:underline flex items-center gap-1">
+                <i data-lucide="log-out" class="w-3 h-3"></i>
+                خروج
+              </button>
+            </div>
+          </div>
+
+          <button id="login-btn" class="bg-gray-100 text-gray-700 px-6 py-2 rounded-full font-bold hover:bg-gray-200 transition flex items-center gap-2">
+            <i data-lucide="user" class="w-4 h-4"></i>
+            تسجيل الدخول
+          </button>
+
+          <button class="bg-[#0B2A5B] text-white px-6 py-2 rounded-full font-bold hover:opacity-90 transition hidden md:block">
+            اطلب دراسة كاملة
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="gradient-bg text-white py-16 px-4">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-3xl md:text-5xl font-extrabold mb-6 leading-tight">اختبر جدوى مشروعك تحت المخاطر خلال 60 ثانية</h1>
+        <p class="text-lg md:text-xl opacity-90 mb-8 max-w-2xl mx-auto leading-relaxed">
+          محاكاة Monte Carlo المتقدمة مع توزيعات Beta و Gamma و Exponential لتوقعات مالية أكثر دقة وواقعية.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <button id="start-sim-btn" class="accent-btn text-[#0B2A5B] px-8 py-4 rounded-xl text-lg font-bold shadow-xl flex items-center justify-center gap-2">
+            <i data-lucide="play" class="w-5 h-5"></i>
+            ابدأ المحاكاة الآن
+          </button>
+          <button id="save-project-btn" class="bg-white/10 backdrop-blur-md border border-white/20 px-8 py-4 rounded-xl text-lg font-bold hover:bg-white/20 transition flex items-center gap-2">
+            <i data-lucide="save" class="w-5 h-5"></i>
+            حفظ المشروع الحالي
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <main id="simulation-tool" class="flex-grow max-w-7xl mx-auto w-full px-4 py-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5 bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100">
+          <div class="p-6 border-b border-gray-50 flex justify-between items-center bg-gray-50/50">
+            <h2 class="text-xl font-bold flex items-center gap-2">
+              <i data-lucide="target" class="text-[#0B2A5B]"></i>
+              فرضيات المشروع
+            </h2>
+            <button id="fill-example-btn" class="text-sm text-[#0B2A5B] hover:underline flex items-center gap-1 font-semibold">
+              <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+              بيانات تجريبية
+            </button>
+          </div>
+
+          <div class="flex border-b border-gray-100 overflow-x-auto">
+            <button class="tab-btn flex-1 py-4 px-2 font-bold text-sm transition-all whitespace-nowrap" data-tab="revenues">الإيرادات</button>
+            <button class="tab-btn flex-1 py-4 px-2 font-bold text-sm transition-all whitespace-nowrap" data-tab="costs">التكاليف</button>
+            <button class="tab-btn flex-1 py-4 px-2 font-bold text-sm transition-all whitespace-nowrap" data-tab="finance">التمويل</button>
+          </div>
+
+          <div class="p-6 space-y-6 max-h-[600px] overflow-y-auto">
+            <div id="tab-revenues" class="tab-content space-y-6">
+              <div id="card-revenuePerUnit"></div>
+              <div id="card-demandVolume"></div>
+              <div id="card-growthRate"></div>
+            </div>
+
+            <div id="tab-costs" class="tab-content space-y-6 hidden">
+              <div id="card-variableCost"></div>
+
+              <div class="bg-gray-50 p-4 rounded-2xl">
+                <label class="block text-sm font-bold text-gray-700 mb-2">مصاريف ثابتة سنوية</label>
+                <input id="fixedCosts" type="number" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2" />
+              </div>
+
+              <div class="bg-gray-50 p-4 rounded-2xl">
+                <label class="block text-sm font-bold text-gray-700 mb-2">CAPEX</label>
+                <input id="capex" type="number" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2" />
+              </div>
+            </div>
+
+            <div id="tab-finance" class="tab-content space-y-6 hidden">
+              <div class="grid grid-cols-2 gap-4">
+                <div class="bg-gray-50 p-4 rounded-2xl">
+                  <label class="block text-sm font-bold text-gray-700 mb-2">السنوات</label>
+                  <input id="years" type="number" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2" />
+                </div>
+                <div class="bg-gray-50 p-4 rounded-2xl">
+                  <label class="block text-sm font-bold text-gray-700 mb-2">الخصم %</label>
+                  <input id="discountRate" type="number" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2" />
+                </div>
+              </div>
+
+              <div class="bg-gray-50 p-4 rounded-2xl">
+                <label class="block text-sm font-bold text-gray-700 mb-2">المحاولات</label>
+                <select id="iterations" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2 font-bold">
+                  <option value="1000">1,000</option>
+                  <option value="5000">5,000</option>
+                  <option value="10000">10,000</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6">
+            <button id="run-btn" class="w-full bg-[#0B2A5B] text-white py-4 rounded-2xl text-xl font-bold shadow-lg hover:bg-[#1a4a8d] transition">
+              تشغيل محاكاة Monte Carlo
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6">
+          <div id="empty-state" class="h-full flex flex-col items-center justify-center text-center p-12 bg-white rounded-3xl border-2 border-dashed border-gray-200 text-gray-400">
+            <i data-lucide="pie-chart" class="w-16 h-16 mb-4 opacity-20"></i>
+            <h3 class="text-xl font-bold text-gray-500">اضغط لتشغيل المحاكاة</h3>
+          </div>
+
+          <div id="results-section" class="space-y-6 hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-white p-6 rounded-3xl shadow-lg border border-gray-100">
+                <p class="text-gray-500 text-sm font-bold mb-1">متوسط NPV</p>
+                <h4 id="mean-npv" class="text-2xl font-extrabold"></h4>
+              </div>
+              <div class="bg-white p-6 rounded-3xl shadow-lg border border-gray-100">
+                <p class="text-gray-500 text-sm font-bold mb-1">احتمالية الخسارة</p>
+                <h4 id="loss-prob" class="text-2xl font-extrabold"></h4>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl shadow-lg border border-gray-100">
+              <h3 class="text-lg font-bold mb-4">توزيع النتائج (Histogram)</h3>
+              <div class="h-[250px] w-full">
+                <canvas id="histogram-canvas"></canvas>
+              </div>
+            </div>
+
+            <div class="bg-[#0B2A5B] text-white p-6 rounded-3xl shadow-xl">
+              <h4 class="font-bold mb-4">تحليل السيناريوهات</h4>
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="bg-white/10 p-3 rounded-xl">
+                  <p class="text-[10px] opacity-70">P10 (متشائم)</p>
+                  <p id="p10" class="font-bold text-sm text-red-300"></p>
+                </div>
+                <div class="bg-white/10 p-3 rounded-xl">
+                  <p class="text-[10px] opacity-70">P50 (واقعي)</p>
+                  <p id="p50" class="font-bold text-sm"></p>
+                </div>
+                <div class="bg-white/10 p-3 rounded-xl">
+                  <p class="text-[10px] opacity-70">P90 (متفائل)</p>
+                  <p id="p90" class="font-bold text-sm text-green-300"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <section class="bg-gray-100 py-16 px-4">
+      <div class="max-w-4xl mx-auto bg-white rounded-[40px] shadow-2xl p-8 md:p-12 flex flex-col md:flex-row gap-8 items-center">
+        <div class="md:w-1/2 space-y-4">
+          <h2 class="text-3xl font-extrabold text-[#0B2A5B]">ابدأ دراستك الاحترافية اليوم</h2>
+          <p class="text-gray-600">فريق بيزنس سبايك يساعدك في تحويل هذه الأرقام إلى خطة عمل حقيقية مقبولة تمويلياً.</p>
+          <button class="accent-btn text-[#0B2A5B] w-full py-4 rounded-xl font-bold flex items-center justify-center gap-2">
+            اطلب استشارة مجانية
+            <i data-lucide="arrow-right" class="w-4 h-4 rotate-180"></i>
+          </button>
+        </div>
+        <div class="md:w-1/2 bg-gray-50 p-6 rounded-3xl w-full">
+          <h4 class="font-bold mb-4">سجل اهتمامك</h4>
+          <div class="space-y-3">
+            <input type="text" placeholder="الاسم" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-3" />
+            <input type="tel" placeholder="رقم الواتساب" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-3" />
+            <button class="bg-[#0B2A5B] text-white w-full py-3 rounded-xl font-bold">إرسال</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-[#0B2A5B] text-white/60 py-8 text-center text-sm border-t border-white/10">
+      <p>© 2024 Business Spike – Feasibility Studies Powered by AI & Risk Modeling.</p>
+    </footer>
+
+    <div id="auth-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[100] hidden items-center justify-center p-4">
+      <div class="bg-white rounded-[32px] w-full max-w-md p-8 relative animate-fadeIn">
+        <button id="close-auth-modal" class="absolute top-6 left-6 text-gray-400 hover:text-gray-600"><i data-lucide="x"></i></button>
+        <h2 id="auth-title" class="text-2xl font-bold mb-2">تسجيل الدخول</h2>
+        <p class="text-gray-500 text-sm mb-8">احفظ مشاريعك وقم بمقارنتها لاحقاً.</p>
+
+        <form id="auth-form" class="space-y-4">
+          <input id="auth-name" type="text" placeholder="الاسم" class="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 hidden" />
+          <input id="auth-email" type="email" placeholder="البريد الإلكتروني" required class="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3" />
+          <input id="auth-password" type="password" placeholder="كلمة المرور" required class="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3" />
+          <button id="auth-submit" type="submit" class="w-full bg-[#0B2A5B] text-white py-4 rounded-xl font-bold text-lg shadow-lg">دخول</button>
+        </form>
+
+        <button id="toggle-auth-mode" class="w-full mt-6 text-sm font-bold text-[#0B2A5B]">لا تملك حساباً؟ سجل الآن</button>
+      </div>
+    </div>
+
+    <div id="projects-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[100] hidden items-center justify-center p-4">
+      <div class="bg-white rounded-[32px] w-full max-w-2xl p-8 relative animate-fadeIn max-h-[80vh] flex flex-col">
+        <button id="close-projects-modal" class="absolute top-6 left-6 text-gray-400 hover:text-gray-600"><i data-lucide="x"></i></button>
+        <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+          <i data-lucide="folder-open" class="text-[#0B2A5B]"></i>
+          مشاريعي المحفوظة
+        </h2>
+        <div id="projects-list" class="overflow-y-auto space-y-3 flex-grow"></div>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
